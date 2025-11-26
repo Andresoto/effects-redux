@@ -14,7 +14,14 @@ export class User {
   private readonly headers = { 'x-api-key': 'reqres-free-v1' }
 
   getUser(): Observable<UserModel[]> {
-    return this.http.get<UserModel[]>(`${this.apiUrl}/users?per_page=6`, { headers: this.headers })
+    return this.http.get<UserModel[]>(`${this.apiUrl}/users?per_page=6&delay=3`, { headers: this.headers })
+    .pipe(
+      map((response: any) => response.data)
+    );
+  }
+
+  getUserById(id: string): Observable<UserModel> {
+    return this.http.get<UserModel>(`${this.apiUrl}/users/${id}`, { headers: this.headers })
     .pipe(
       map((response: any) => response.data)
     );

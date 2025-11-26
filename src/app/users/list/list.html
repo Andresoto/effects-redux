@@ -1,16 +1,28 @@
-<div class="card-columns">
-  @for (user of users(); track user.id) {
-  <div class="card">
-    <img [src]="user.avatar" class="card-img-top" alt="..." />
-    <div class="card-body">
-      <h5 class="card-title">{{ user.first_name }} {{ user.last_name }}</h5>
-      <p class="card-text">
-        This is a longer card with supporting text below as a natural lead-in to additional content.
-      </p>
-      <p class="card-text">
-        <span class="text-muted">ID: {{ user.id }}</span>
-      </p>
-    </div>
+@if (error()) {
+  <div class="alert alert-danger text-center">
+    <h4 class="alert-heading">Error cargando usuarios</h4>
+    <p>{{ error().message }}</p>
   </div>
-  }
-</div>
+}
+@if (loading()) {
+  <div class="alert alert-info text-center">
+    <h4 class="alert-heading">Cargando...</h4>
+  </div>
+} @else {
+  <div class="card-columns">
+    @for (user of users(); track user.id) {
+    <div class="card">
+      <img [src]="user.avatar" class="card-img-top" alt="..." />
+      <div class="card-body">
+        <h5 class="card-title">{{ user.first_name }} {{ user.last_name }}</h5>
+        <p class="card-text">
+          This is a longer card with supporting text below as a natural lead-in to additional content.
+        </p>
+        <p class="card-text">
+          <span class="text-muted">ID: {{ user.id }}</span>
+        </p>
+      </div>
+    </div>
+    }
+  </div>
+}
